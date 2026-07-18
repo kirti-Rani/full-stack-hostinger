@@ -1,0 +1,22 @@
+services:
+  server:
+    build: ./server
+    container_name: express-server
+    ports:
+      - "3000:3000"
+    networks:
+      - fullstack-net
+    restart: unless-stopped
+
+  client:
+    build: ./client/vite-project
+    container_name: react-client
+    ports:
+      - "5173:3000"
+    networks:
+      - fullstack-net
+    restart: unless-stopped
+
+networks:
+  fullstack-net:
+    driver: bridge
